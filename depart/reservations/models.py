@@ -24,6 +24,14 @@ class Materiel(models.Model):
  
     def __str__(self):
         return f"{self.nom} ({self.reference})"
+
+    def en_dict(self):
+        return {
+            "reference": self.reference,
+            "nom": self.nom,
+            "categorie": self.categorie.slug,
+            "en_service": self.etat == "en_service",
+        }
     
     def get_absolute_url(self):
         return reverse("reservations:materiel", args={"reference": self.reference},
