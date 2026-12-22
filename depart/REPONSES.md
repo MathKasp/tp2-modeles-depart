@@ -28,10 +28,14 @@ pour 9 matériels, l'API exécute 10 requêtes : une requête pour récupérer l
 La requête de filtrer() part vers la base de données au moment où elle est évaluée, cad lorsque les résultats sont effectivement nécessaires
 
 ## Question 6
+6. La contrainte de C.2 est dans la base. Pourquoi ne pas se contenter de vérifier dans la vue ?
 
+Afin de garantir l'intégrité des données, cela permet d'éviter les incohérences et les erreurs si d'autres parties du code ou des utilisateurs interagissent directement avec la base de données sans passer par la vue.
 
 ## Question 7
+7. Pourquoi une contrainte de ce type ne peut-elle pas interdire deux réservations qui se chevauchent ?
 
+car une contrainte de base de données ne peut pas vérifier les conditions complexes comme le chevauchement des plages horaires
 
 ## Question 8
 

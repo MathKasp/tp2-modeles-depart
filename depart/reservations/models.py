@@ -4,11 +4,34 @@ from django.db import models
 from django.urls import reverse
 
 # À vous : les modèles de Campus (parties A et C).
+
+
+class ReservationQuerySet(models.QuerySet):
+    def actives(self):
+        return self.filter(
+            statut__in=(Reservation.Statut.EN_ATTENTE, Reservation.Statut.VALIDEE)
+        )
+
+    def chevauchant(self, debut, fin):
+        return self.filter(debut__lte=fin, fin__gte=debut)
+
+
+class MaterielQuerySet(models.QuerySet):
+    def libres(self, debut, fin):
+        reservations = Reservation.objects.actives().chevauchant(debut, fin)
+        return self.filter(
+            etat__in=(Materiel.Etat.EN_SERVICE, "en_service")
+        ).exclude(pk__in=reservations.values("materiel_id"))
+
+
 class Categorie(models.Model):
     nom = models.CharField(max_length=60, unique=True)
     slug = models.SlugField(unique=True)
 
+
 class Materiel(models.Model):
+    objects = MaterielQuerySet.as_manager()
+
     class Etat(models.TextChoices):
         EN_SERVICE = "En service"
         MAINTENANCE = "En maintenance"
@@ -50,3 +73,5 @@ class Reservation(models.Model):
         name="reservation_fin_gte_debut",
    ),
   ]
+
+    objects = ReservationQuerySet.as_manager()
