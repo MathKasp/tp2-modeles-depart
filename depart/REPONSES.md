@@ -13,13 +13,19 @@ Si l'on modifie `models.py` sans lancer `migrate`, les changements ne seront pas
 Si l'on avait utilisé `CASCADE` pour la suppression d'une catégorie utilisée, la suppression de cette catégorie aurait entraîné la suppression automatique de tous les objets liés à cette catégorie dans la base de données.
 
 ## Question 3
+3. Quelles vues avez-vous dû modifier pour passer à la base de données ? Pourquoi si peu ?
 
+j'ai dû modifier principalement les vues qui interagissent directement avec les modèles pour récupérer ou manipuler les données, que les parties qui nécessitent un accès direct à la base de données ont besoin d'être ajustées.
 
 ## Question 4
+4. Retirezselect_related de filtrer et relancez les tests de la partie B. Combien de requêtes l'API exécute-t-elle pour 9 matériels ? Expliquez ce nombre.
 
+pour 9 matériels, l'API exécute 10 requêtes : une requête pour récupérer les matériels et 9 requêtes supplémentaires pour récupérer les catégories associées à chaque matériel. django effectue une requête séparée pour chaque relation étrangère, ce qui entraîne un nombre de requêtes proportionnel au nombre d'objets récupérés.
 
 ## Question 5
+5. À quel moment la requête de filtrer() part-elle vers la base ?
 
+La requête de filtrer() part vers la base de données au moment où elle est évaluée, cad lorsque les résultats sont effectivement nécessaires
 
 ## Question 6
 
